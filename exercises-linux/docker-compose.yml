@@ -1,0 +1,31 @@
+# Лаборатория Linux на Alpine (OpenRC, apk). Образ без Ubuntu/systemd.
+#
+# Запуск:
+#   docker compose up -d --build
+# SSH (рекомендуется для привычной сессии):
+#   ssh -p 2222 lab@localhost   # пароль: lab
+# Без SSH:
+#   docker compose exec linux-lab bash
+#
+# Для заданий с loop-устройствами (09) нужен privileged (уже включён).
+# Остановка: docker compose down
+
+services:
+  linux-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: linux-lab
+    hostname: linux-lab
+    privileged: true
+    volumes:
+      - .:/workspace:rw
+    working_dir: /workspace
+    ports:
+      - "2222:22"
+    tty: true
+    stdin_open: true
+    tmpfs:
+      - /run
+      - /run/lock
+    restart: unless-stopped
